@@ -1,1 +1,1 @@
-# NextCloud
+# NextCloudの設定
