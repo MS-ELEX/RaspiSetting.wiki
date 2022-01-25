@@ -1,5 +1,6 @@
-1. user
+## 1. user
 デフォルト
 > id ubuntu
 > pass 
-1. 
+
+## 1. 
