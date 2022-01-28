@@ -50,6 +50,5 @@ sudo nano /etc/nginx/conf.d/xxx.example.com.conf
   // Nextcloud用　ここを追記
   location ^~ /nextcloud/ {
     rewrite ^/nextcloud(.*) $1 break;
-    proxy_pass http://localhost:81;
+    proxy_pass http://localhost:3001;
   }
-```
