@@ -30,3 +30,26 @@ sudo nextcloud.occ config:system:set overwrite.cli.url --value="https://xxx.exam
 ```
 sudo nextcloud.occ config:list
 ```
+
+### 3 nginx の設定
+```
+sudo nano /etc/nginx/conf.d/xxx.example.com.conf
+```
+
+```
+  server {
+    listen 443 ssl; # managed by Certbot
+    server_name  *.example.com;
+    
+    // 省略
+
+  location / {
+    // Webアプリ用の設定
+  }
+
+  // Nextcloud用　ここを追記
+  location ^~ /nextcloud/ {
+    rewrite ^/nextcloud(.*) $1 break;
+    proxy_pass http://localhost:81;
+  }
+```
